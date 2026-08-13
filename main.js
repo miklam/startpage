@@ -33,14 +33,20 @@ function populateKanban() {
         Object.entries(card.bookmarks).forEach(([label, url]) => {
             const li = document.createElement('li');
 
-            // Handle Sub-Category Dividers (label starts/ends with --- or url is null)
+            // Handle Sub-Category Dividers
             if (url === null || label.startsWith('---')) {
                 li.className = 'sub-category-divider';
-                li.textContent = label.replace(/^-+\s*|\s*-+$/g, ''); // Clean dashes
+                li.textContent = label.replace(/^-+\s*|\s*-+$/g, '');
             } else {
                 const a = document.createElement('a');
                 a.href = url;
                 a.textContent = label;
+        
+                // Open in new tab on left-click (switches focus) 
+                // & allow middle-click to open in background tab
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+
                 li.appendChild(a);
             }
 
@@ -171,7 +177,7 @@ function setupCommandInput() {
         } else if (e.key === 'Enter') {
             e.preventDefault();
             if (selectedIndex >= 0 && matches[selectedIndex]) {
-                window.location.href = matches[selectedIndex].href;
+                window.open(matches[selectedIndex].href, '_blank');
             } else {
                 handleSearch(input.value);
             }
@@ -192,6 +198,7 @@ function filterBookmarks(query) {
     // Check if user is typing a shortcut prefix ('yt ', 'r ')
     const isShortcut = /^(yt|r)\s+/i.test(query);
 
+    // 1. Filter link items
     links.forEach(a => {
         const text = a.textContent.toLowerCase();
         const li = a.closest('li');
@@ -206,6 +213,26 @@ function filterBookmarks(query) {
             a.classList.add('match-dimmed');
         } else {
             li.classList.add('hidden');
+        }
+    });
+
+    // 2. Hide empty sub-category dividers when filtering
+    document.querySelectorAll('.kanban-lane').forEach(lane => {
+        const items = Array.from(lane.querySelectorAll('li'));
+        let hasVisibleLink = false;
+
+        for (let i = items.length - 1; i >= 0; i--) {
+            const item = items[i];
+            if (item.classList.contains('sub-category-divider')) {
+                if (!hasVisibleLink && query) {
+                    item.classList.add('hidden');
+                } else {
+                    item.classList.remove('hidden');
+                }
+                hasVisibleLink = false;
+            } else if (!item.classList.contains('hidden')) {
+                hasVisibleLink = true;
+            }
         }
     });
 }
@@ -232,20 +259,23 @@ function handleSearch(query) {
     const prefix = parts[0].toLowerCase();
     const prompt = parts.slice(1).join(' ');
 
+    let searchUrl = '';
+
     // 1. YouTube Search (yt <query>)
     if (prefix === 'yt') {
         const searchPrompt = prompt || trimmed;
-        window.location.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(searchPrompt)}`;
-        return;
-    }
-
+        searchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(searchPrompt)}`;
+    } 
     // 2. Reddit Sitewide Search (r <query>)
-    if (prefix === 'r') {
+    else if (prefix === 'r') {
         const searchPrompt = prompt || trimmed;
-        window.location.href = `https://www.reddit.com/search/?q=${encodeURIComponent(searchPrompt)}`;
-        return;
+        searchUrl = `https://www.reddit.com/search/?q=${encodeURIComponent(searchPrompt)}`;
+    } 
+    // 3. Default Fallback -> Google Search
+    else {
+        searchUrl = `https://www.google.com/search?q=${encodeURIComponent(trimmed)}`;
     }
 
-    // 3. Default Fallback -> Google Search (with AI Overviews)
-    window.location.href = `https://www.google.com/search?q=${encodeURIComponent(trimmed)}`;
+    // Opens search in a new tab and focuses it
+    window.open(searchUrl, '_blank');
 }
