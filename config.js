@@ -99,20 +99,6 @@ const cards = [
     }
 ];
 
-// Optional: Override auto-generated 2-letter Vim hints
-const customHints = {
-    "Facebook": "fb",
-    "Instagram": "ig",
-    "YouTube": "yt",
-    "D&D Beyond": "dd",
-    "Google Calendar": "ca",
-    "Google Drive": "dr",
-    "Google Keep": "ke",
-    "Google Maps": "ma",
-    "Google Photos": "ph",
-    "GitHub": "gh"
-};
-
 // ==========================================================================
 // End of config.js
 // ==========================================================================
