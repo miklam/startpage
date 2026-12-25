@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initializeApp();
 });
 
-let hintMap = new Map();       // Maps 'sb' -> <a> element
+let hintMap = new Map();       // Maps 'sw' -> <a> element
 let hintBuffer = '';           // Current 1-2 character Vim sequence
 let hintTimer = null;          // Auto-clears stale single-key buffer
 
@@ -87,10 +87,6 @@ function populateKanban() {
     hintMap.clear();
     const usedHints = new Set();
 
-    // Reserve custom hints first so auto-generation never collides with them
-    const overrides = typeof customHints !== 'undefined' ? customHints : {};
-    Object.values(overrides).forEach(h => usedHints.add(h.toLowerCase()));
-
     cards.forEach(card => {
         const laneId = `box-${card.name.toLowerCase()}`;
         const laneEl = document.getElementById(laneId);
@@ -113,11 +109,8 @@ function populateKanban() {
                 a.target = '_blank';
                 a.rel = 'noopener noreferrer';
 
-                // Use custom hint from config.js if defined, otherwise auto-generate
-                const hint = overrides[label]
-                    ? overrides[label].toLowerCase()
-                    : generateHint(label, usedHints);
-
+                // Generate and attach 2-key Vim badge
+                const hint = generateHint(label, usedHints);
                 a.dataset.hint = hint;
                 hintMap.set(hint, a);
 
