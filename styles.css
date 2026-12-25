@@ -271,3 +271,49 @@ body {
 .footer a:hover {
   color: var(--accent-services);
 }
+
+/* Two-Key Vim-style Hint Badges */
+.kanban-lane a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.keybind-badge {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  padding: 0.05rem 0.28rem;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  opacity: 0.7;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+
+/* Highlight badge as you type a matching first key */
+.kanban-lane a.hint-partial .keybind-badge {
+  color: var(--text-bright);
+  border-color: var(--text-bright);
+  opacity: 1;
+}
+
+/* Auto-highlight first/selected match */
+.kanban-lane a.selected .keybind-badge {
+  color: var(--bg-base);
+  background-color: var(--text-bright);
+  border-color: var(--text-bright);
+  opacity: 1;
+}
+
+.kanban-lane a:hover .keybind-badge {
+  opacity: 1;
+  border-color: var(--text-muted);
+}
+
+/* Dim non-matching links while typing a 2-key Vim sequence */
+.kanban-lane a.hint-dimmed {
+  opacity: 0.2;
+}
