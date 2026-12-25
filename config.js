@@ -71,8 +71,6 @@ const cards = [
         name: "Finances",
         bookmarks: {
             "Swedbank": "https://online.swedbank.se/app/ib/logga-in",
-            "Budget 2026": "https://docs.google.com/spreadsheets/d/1vehHqsjwUVU4hACdnmTTLw4_zpo3SRhUf_yaraBA_jY/edit?usp=sharing",
-            "Budget Input 2026": "https://script.google.com/macros/s/AKfycbwFVUTFtppoDU3KWAKGhVBbuZsoUWztB7ZwWBsuSYY0Hd6RI5gcW49CldtJt-STV8nB/exec",
             "Folksam": "https://www.folksam.se/",
             "Vattenfall": "https://www.vattenfall.se/",
             "Mediateknik": "https://portal.mediateknik.net/login",
