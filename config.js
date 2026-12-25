@@ -104,14 +104,7 @@ const cards = [
 // Optional: Override auto-generated 2-letter Vim hints
 const customHints = {
     "Facebook": "fb",
-    "Instagram": "ig",
-    "YouTube": "yt",
-    "Swedbank": "sb",
-    "Reddit": "rd",
-    "GitHub": "gh",
-    "Proton Mail": "pm",
-    "Google Calendar": "gc",
-    "Försäkringskassan": "fk"
+    "Instagram": "ig"
 };
 
 // ==========================================================================
